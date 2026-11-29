@@ -80,19 +80,20 @@ a { color: var(--accent); }
 
 /* ---------- top bar ---------- */
 .topbar { position: sticky; top: 0; z-index: 20; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0; }
-.topbar-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border: var(--bw) solid var(--ink); border-radius: 22px; background: var(--paper); box-shadow: var(--sh); }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; white-space: nowrap; }
+.topbar-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border: var(--bw) solid var(--ink); border-radius: 22px; background: var(--paper); box-shadow: var(--sh); min-width: 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; white-space: nowrap; flex: none; }
 .logo { width: 42px; height: 42px; border-radius: 14px; background: var(--tomato); border: var(--bw) solid var(--ink); display: grid; place-items: center; flex: none; transform: rotate(-6deg); transition: transform 0.4s var(--ease); }
 .brand:hover .logo { transform: rotate(8deg) scale(1.08); }
 .logo svg { width: 28px; height: 28px; }
 .tabs, .tabbar { position: relative; }
-.tabs { display: flex; gap: 4px; margin-left: 10px; padding: 4px; border-radius: 18px; background: var(--paper-2); border: var(--bw) solid var(--ink); }
+.tabs { display: flex; flex: none; gap: 2px; margin: 0 auto; padding: 4px; border-radius: 18px; background: var(--paper-2); border: var(--bw) solid var(--ink); }
 .ind { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 13px; background: var(--sun); border: 2px solid var(--ink); transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.2s; z-index: 0; }
-.tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px; border-radius: 13px; font-weight: 800; color: var(--muted); text-decoration: none; min-height: 44px; border: 0; background: none; transition: color 0.2s; }
+.tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 13px; font-weight: 800; white-space: nowrap; color: var(--muted); text-decoration: none; min-height: 44px; border: 0; background: none; transition: color 0.2s; }
 .tab:hover { color: var(--ink); }
 .tab[aria-current="page"] { color: var(--ink); }
 .tab svg, .tabbar svg { width: 24px; height: 24px; flex: none; }
-.tools { margin-left: auto; display: flex; gap: 8px; }
+.tab svg { width: 21px; height: 21px; }
+.tools { flex: none; display: flex; gap: 8px; }
 .iconbtn { min-height: 46px; min-width: 46px; border-radius: 15px; border: var(--bw) solid var(--ink); background: var(--paper); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; font-weight: 800; box-shadow: 0 3px 0 var(--ink); transition: transform 0.15s, box-shadow 0.15s, background 0.2s; }
 .iconbtn:hover { background: var(--sun); }
 .iconbtn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
@@ -373,6 +374,7 @@ dialog#cook[open] { display: flex; flex-direction: column; animation: fade 0.35s
   .iconbtn .lbl { display: none; }
   .topbar { padding-inline: 10px; }
   .topbar-in { border-radius: 20px; padding: 6px 6px 6px 10px; gap: 8px; }
+  .tools { margin-left: auto; }
   #ai-open-text { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .page { padding-top: 18px; }
   .view { gap: 22px; }
@@ -530,8 +532,30 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
 .deskonly { display: none; }
 @media (min-width: 801px) { .deskonly { display: block; } .page { padding-top: 30px; } }
 @media (min-width: 1200px) { .topbar-in, .page, footer { max-width: 1180px; } }
+/* top bar fit: shrink in steps so nothing ever pokes out of the pill */
+@media (min-width: 1400px) { .topbar-in { max-width: 1340px; } }
+@media (min-width: 801px) and (max-width: 1399px) { .tab svg { display: none; } }
+@media (min-width: 801px) and (max-width: 1180px) { .brand > span:last-child { display: none; } }
+@media (min-width: 801px) and (max-width: 1000px) {
+  .topbar-in { gap: 6px; }
+  .tab { padding-inline: 8px; font-size: 0.92rem; }
+  .iconbtn { padding: 0 10px; }
+  #ai-open-text { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (min-width: 801px) and (max-width: 890px) {
+  .topbar-in { padding-left: 8px; }
+  .tabs { padding: 3px; }
+  .tab { padding-inline: 5px; font-size: 0.84rem; }
+  .tools { gap: 6px; }
+  .iconbtn { padding: 0 8px; gap: 6px; min-width: 42px; }
+  #ai-open-text { max-width: 66px; }
+}
+/* bottom tab bar: labels never wrap, smaller on very narrow phones */
+@media (max-width: 800px) { .tabbar > a, .tabbar > button { white-space: nowrap; } }
+@media (max-width: 380px) { .tabbar { padding: 4px; width: calc(100% - 16px); } .tabbar > a, .tabbar > button { font-size: 0.6rem; letter-spacing: -0.01em; } .tabbar svg { width: 20px; height: 20px; } }
+@media (min-width: 801px) and (max-width: 830px) { .tab { padding-inline: 4px; font-size: 0.82rem; } .logo { width: 38px; height: 38px; } }
 @media (max-width: 800px) {
-  .tabbar { grid-template-columns: repeat(6, 1fr); max-width: 520px; padding: 5px; }
+  .tabbar { grid-template-columns: repeat(7, 1fr); max-width: 560px; padding: 5px; }
   .tabbar > a, .tabbar > button { font-size: 0.66rem; min-height: 56px; border-radius: 16px; }
   .tabbar svg { width: 22px; height: 22px; }
   .tabbar .ind { border-radius: 16px; }
@@ -588,6 +612,14 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
 .qty button:active { transform: scale(0.9); }
 .qty b { min-width: 4.4ch; text-align: center; font-size: 0.85em; font-variant-numeric: tabular-nums; }
 @media (max-width: 800px) { .addrow input[type="number"], .addrow select { flex: 1 1 40%; } }
+
+/* ---------- tour FAQ ---------- */
+.tour-slide.has-faq { justify-content: flex-start; }
+.faq { display: flex; flex-direction: column; gap: 10px; }
+.faq details { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 16px; padding: 0 14px 12px; }
+.faq details[open] { background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+.faq summary { cursor: pointer; min-height: 48px; padding: 6px 0; display: flex; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.faq p { color: var(--ink); font-size: 0.95em; line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -625,6 +657,10 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
       <a class="tab" href="#pantry" data-view="pantry">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 10h14M9 6v2M9 13v3"/></svg>
         Pantry
+      </a>
+      <a class="tab" href="#faq" data-view="faq">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>
+        FAQ
       </a>
     </nav>
     <div class="tools">
@@ -799,7 +835,7 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
         <section class="card" id="t-exp" aria-labelledby="h-texp"></section>
         <section class="card deskonly" id="t-tips">
           <div class="card-head"><h2>Quick keys</h2></div>
-          <p class="hint"><span class="kbd">1</span> to <span class="kbd">6</span> switch pages &nbsp; <span class="kbd">S</span> surprise me &nbsp; <span class="kbd">/</span> search recipes</p>
+          <p class="hint"><span class="kbd">1</span> to <span class="kbd">7</span> switch pages &nbsp; <span class="kbd">S</span> surprise me &nbsp; <span class="kbd">/</span> search recipes</p>
         </section>
       </div>
     </div>
@@ -872,6 +908,19 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
       <div class="stack" id="pantry-list" aria-live="polite"></div>
     </section>
   </div>
+
+  <!-- ============ FAQ ============ -->
+  <div class="view" id="view-faq" hidden>
+    <div class="page-head">
+      <div>
+        <h1>FAQ</h1>
+        <p>Why Food For Us exists and how it is different.</p>
+      </div>
+    </div>
+    <section class="card">
+      <div class="faq" id="faq-list"></div>
+    </section>
+  </div>
 </div>
 
 <footer>Dish ideas come from the AI (your list is sent to it). Ideas and nutrition numbers are only a guide. Please check that ingredients are fresh and safe, and check for allergies. Recipes you type in My Recipes never leave this device.<span class="made">Made by Puranjay Abrol</span></footer>
@@ -901,6 +950,10 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
   <a href="#pantry" data-view="pantry">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 10h14M9 6v2M9 13v3"/></svg>
     Pantry
+  </a>
+  <a href="#faq" data-view="faq">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>
+    FAQ
   </a>
 </nav>
 
@@ -1185,8 +1238,8 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
     ind.style.transform = "translateX(" + cur.offsetLeft + "px)";
   }
   function moveAll() { moveInd($("tabs")); moveInd($("tabbar")); }
-  var VIEWS = ["today", "recipes", "cook", "plan", "shop", "pantry"];
-  var TITLES = { today: "Today", recipes: "My Recipes", cook: "Cook with AI", plan: "Week plan", shop: "Shopping list", pantry: "Pantry" };
+  var VIEWS = ["today", "recipes", "cook", "plan", "shop", "pantry", "faq"];
+  var TITLES = { today: "Today", recipes: "My Recipes", cook: "Cook with AI", plan: "Week plan", shop: "Shopping list", pantry: "Pantry", faq: "FAQ" };
   function route() {
     var hv = location.hash.replace("#", "");
     var v = hv === "start" ? "cook" : (VIEWS.indexOf(hv) >= 0 ? hv : "today");
@@ -1204,6 +1257,7 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
     else if (v === "plan") renderPlan();
     else if (v === "shop") renderShop();
     else if (v === "pantry") renderPantry();
+    else if (v === "faq") renderFaq();
     document.title = TITLES[v] + " | Food For Us";
     moveAll();
   }
@@ -2122,6 +2176,33 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
     { part: "Part 2 · AI", ai: true, t: "Cook from what you have", p: "On the Cook with AI page, list what is in your kitchen or add a photo. Choose your time. The AI suggests dishes with full recipes and swaps for anything missing. You can save any dish to My Recipes.", art: "ai" },
     { part: "Part 2 · AI", ai: true, t: "The AI is already on", p: "Host API is selected, so nothing to set up. It uses the developer's own key, so if it ever runs out, just add your own key here or later from the top bar.", art: "keys", form: true }
   ];
+
+  /* ---- FAQ slide (last slide of the guide) ---- */
+  ART.faq = '<div class="mock"><span class="tag">FAQ</span><div class="row2 hi">Why not just ChatGPT?</div><div class="row2">Why not a notebook?</div><div class="row2">Who is it for?</div></div>';
+  var FAQ = [
+    ["Why choose Food For Us instead of a regular AI like ChatGPT or Gemini?",
+     "A general AI chatbot starts from a blank page every time, and free plans limit how many messages and photos you can use. Food For Us keeps your recipes, weekly plan, shopping list, pantry and kitchen score together in one place. You can also switch to a different AI or add your own key whenever the free limit runs out, and nothing is lost. Your data is saved in the app, not inside an AI account, so changing accounts never wipes your history."],
+    ["Why use this instead of the traditional way, like a notebook or notepad?",
+     "Notebooks, notes apps and chat messages leave recipes scattered across many places. Here everything lives in one app. You can edit a recipe in a few taps, search by name or ingredient, scale it for more people, turn a week plan into a shopping list and track what is in your pantry. Every change updates instantly across the app."],
+    ["How is this different from the many study trackers and AI tutor apps?",
+     "Study trackers and tutoring tools are a crowded space where good solutions already exist, so a new one mostly reinvents the wheel. Food For Us focuses on a daily need that almost every household has: deciding what to cook, planning ahead, buying only what is needed and wasting less food. It helps you keep track of recipes, pricing and weekly plans in one place."],
+    ["Who is this app for?",
+     "Everyone who eats at home. Children get more variety and better-balanced meals, with optional protein, calorie and carb estimates. Parents and homemakers get fresh ideas instead of cooking the same two sabzis every week, along with planning, price estimates and expiry reminders. Elders can use Dadi mode to speak a recipe aloud and have it written down."],
+    ["Why was Food For Us built, and what makes it a new idea?",
+     "Most AI projects today are generic chat tools or study helpers with a similar look. Very few tools combine a family recipe book, AI dish suggestions, week planning, a shopping list with price estimates and a pantry tracker in one simple app. Food For Us was built to fill that gap with something useful in everyday life rather than another copy of what already exists."]
+  ];
+  TOUR.push({ part: "FAQ", t: "Questions you may have", p: "Short answers on why Food For Us exists and how it is different.", art: "faq", faq: true });
+
+  function renderFaq() {
+    var box = $("faq-list");
+    if (box.children.length) return;
+    FAQ.forEach(function (f, i) {
+      var d = h("details", null, h("summary", { text: f[0] }), h("p", { text: f[1] }));
+      if (i === 0) d.open = true;
+      box.appendChild(d);
+    });
+  }
+
   var tour = { i: 0, dir: 1 };
   function sampleSaved() { return recipes.some(function (r) { return r.id === SAMPLE.id; }); }
   function renderTour() {
@@ -2156,6 +2237,16 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
       var box = h("div");
       slide.appendChild(box);
       aiForm(box, function () { toast(cur().name + " is ready"); finishTour(true); });
+    }
+    if (s.faq) {
+      slide.classList.add("has-faq");
+      var fbox = h("div", { class: "faq" });
+      FAQ.forEach(function (f, i) {
+        var d = h("details", null, h("summary", { text: f[0] }), h("p", { text: f[1] }));
+        if (i === 0) d.open = true;
+        fbox.appendChild(d);
+      });
+      slide.appendChild(fbox);
     }
     var old = $("tour-slide");
     old.parentNode.replaceChild(slide, old);
@@ -2681,7 +2772,7 @@ footer .made { display: block; margin-top: 14px; color: var(--ink); font-family:
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target, typing = t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
     if (typing || document.querySelector("dialog[open]")) return;
-    var map = { "1": "today", "2": "recipes", "3": "cook", "4": "plan", "5": "shop", "6": "pantry" };
+    var map = { "1": "today", "2": "recipes", "3": "cook", "4": "plan", "5": "shop", "6": "pantry", "7": "faq" };
     if (map[e.key]) { goto(map[e.key]); }
     else if (e.key === "s" || e.key === "S") { openSurprise(); }
     else if (e.key === "/") { e.preventDefault(); goto("recipes"); setTimeout(function () { var s = $("r-search"); if (s && !$("rtools").hidden) s.focus(); }, 50); }
